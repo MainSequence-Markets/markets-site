@@ -8,11 +8,11 @@ branch's Organization Environment.
 
 | Git branch | Environment | Workflow | Release | FastAPI release |
 | --- | --- | --- | --- | --- |
-| `development` | development | `static-site-development.yaml` | Main Sequence Markets Development | `markets-api` of `MainSequenceMarkets` in development |
-| `main` | Production | `static-site.yaml` | Main Sequence Markets | `markets-api` of `MainSequenceMarkets` in Production |
+| `development` | development | `static-site-development.yaml` | Main Sequence Markets Development | `markets-api` of `ms-markets-backend` in development |
+| `main` | Production | `static-site.yaml` | Main Sequence Markets | `markets-api` of `ms-markets-backend` in Production |
 
 Each file names the API in `build_environment` by repository and workflow key
-(`resource_release: {repository: MainSequenceMarkets, key: markets-api}`) instead of pinning a
+(`resource_release: {repository: ms-markets-backend, key: markets-api}`) instead of pinning a
 release UID. The platform resolves it to that API's release UID in the site's Environment at every
 build and rebuilds the site when the API release is re-created.
 

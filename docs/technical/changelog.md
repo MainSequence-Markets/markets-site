@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Both workflows name the Markets API's repository `ms-markets-backend`, where the API moved
+  (ms-markets ADR 0069); no `MainSequenceMarkets` repository exists on the platform any more, so
+  the next build could not resolve `markets-api`. The key and scopes are unchanged.
 - Both workflows declare `api_version: "3.0.0"`, the only version the platform accepts since
   2026-10-18; it refused the `2.3.0` files, so the site did not deploy.
 - Both workflows name the Markets API as `{resource_release: {repository: MainSequenceMarkets,
