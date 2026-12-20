@@ -2,14 +2,19 @@
 
 ## Platform-managed static release
 
-The repository owns two workflow API `2.3.0` declarations under `.mainsequence/workflows/`.
+The repository owns two workflow API `3.0.0` declarations under `.mainsequence/workflows/`.
 Both files are committed in both branches; the backend applies only the declaration scoped to the
 branch's Organization Environment.
 
-| Git branch | Environment | Workflow | Release | FastAPI release UID |
+| Git branch | Environment | Workflow | Release | FastAPI release |
 | --- | --- | --- | --- | --- |
-| `development` | development | `static-site-development.yaml` | Main Sequence Markets Development | `e2f9effd-988d-47bd-a25a-372d4887834b` |
-| `main` | Production | `static-site.yaml` | Main Sequence Markets | `a9832527-17ae-46b5-9ab5-a429656e08cc` |
+| `development` | development | `static-site-development.yaml` | Main Sequence Markets Development | `markets-api` of `MainSequenceMarkets` in development |
+| `main` | Production | `static-site.yaml` | Main Sequence Markets | `markets-api` of `MainSequenceMarkets` in Production |
+
+Each file names the API in `build_environment` by repository and workflow key
+(`resource_release: {repository: MainSequenceMarkets, key: markets-api}`) instead of pinning a
+release UID. The platform resolves it to that API's release UID in the site's Environment at every
+build and rebuilds the site when the API release is re-created.
 
 Production requires the exact Git branch `main`. A signed push creates the site's missing
 `development` CodeRepositoryBranch because the Organization's development Environment already
@@ -22,10 +27,10 @@ SPA routing through `/index.html`, and automatic redeployment for every synchron
 key: renaming either would replace its release identity.
 
 Develop and push changes on `development`, verify the development site and API together, then
-promote the tested code to `main`. Keep both scoped files during promotion; never replace the
-production API UID with the development UID. Inspect repository-event results and DeploymentRuns,
-and confirm each release's ready active revision serves the expected commit. An API release with
-no active revision cannot serve the site even when the static build succeeds.
+promote the tested code to `main`. Keep both scoped files during promotion. Inspect
+repository-event results and DeploymentRuns, and confirm each release's ready active revision
+serves the expected commit. An API release with no active revision cannot serve the site even when
+the static build succeeds.
 
 Organization Environment names do not select infrastructure hostnames. Treat the backend-returned
 site and API URLs as opaque; use the active platform's advertised CORS origins instead of deriving
@@ -43,11 +48,12 @@ reviewed source. Updating the reference therefore requires reviewing and committ
 snapshot first.
 
 The only application-specific browser build input is `VITE_FASTAPI_RELEASE_UID`, which selects the
-Main Sequence Markets API release used by the SDK's delegated FastAPI transport. The platform owns
+Main Sequence Markets API release used by the SDK's delegated FastAPI transport. Both workflows name
+that API instead of pinning its UID, so each branch gets its own Environment's API. The platform owns
 and injects the reserved `VITE_COMMAND_CENTER_ORIGIN`; do not commit or derive a Command Center
 hostname. The FastAPI release UID is stable across automatic API redeployments; the SDK resolves
 the current opaque RPC endpoint and delegated credential at request time. Do not add a copied
-runtime URL to the platform workflow. Build inputs are public and must never contain credentials.
+runtime URL or a pinned UID to the platform workflow. Build inputs are public and must never contain credentials.
 Both deployed applications are embedded-only. Opening a static release URL outside Command Center
 fails closed instead of switching to a direct browser API origin.
 
