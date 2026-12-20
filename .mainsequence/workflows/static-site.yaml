@@ -20,7 +20,7 @@ resources:
         # release's current RPC endpoint at request time.
         VITE_FASTAPI_RELEASE_UID:
           resource_release:
-            repository: MainSequenceMarkets
+            repository: ms-markets-backend
             key: markets-api
       automatic_redeployment:
         enabled: true
