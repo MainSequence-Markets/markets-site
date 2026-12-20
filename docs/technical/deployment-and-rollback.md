@@ -2,7 +2,7 @@
 
 ## Platform-managed static release
 
-The repository owns two workflow API `2.3.0` declarations under `.mainsequence/workflows/`.
+The repository owns two workflow API `3.0.0` declarations under `.mainsequence/workflows/`.
 Both files are committed in both branches; the backend applies only the declaration scoped to the
 branch's Organization Environment.
 
