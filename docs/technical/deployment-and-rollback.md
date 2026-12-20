@@ -8,8 +8,8 @@ branch's Organization Environment.
 
 | Git branch | Environment | Workflow | Release | FastAPI release |
 | --- | --- | --- | --- | --- |
-| `development` | development | `static-site-development.yaml` | Main Sequence Markets Development | `markets-api` of `MainSequenceMarkets` in development (`e2f9effd-988d-47bd-a25a-372d4887834b` on 2026-10-11) |
-| `main` | Production | `static-site.yaml` | Main Sequence Markets | `markets-api` of `MainSequenceMarkets` in Production (`a9832527-17ae-46b5-9ab5-a429656e08cc` on 2026-10-11) |
+| `development` | development | `static-site-development.yaml` | Main Sequence Markets Development | `markets-api` of `ms-markets-backend` in development (`e2f9effd-988d-47bd-a25a-372d4887834b` on 2026-10-11) |
+| `main` | Production | `static-site.yaml` | Main Sequence Markets | `markets-api` of `ms-markets-backend` in Production (`a9832527-17ae-46b5-9ab5-a429656e08cc` on 2026-10-11) |
 
 The scopes are the Environments' exact names in this backend, `development` and `Production`: the
 backend's `validate-workflow` reports `static-site.yaml` applicable only on `main` and
@@ -49,7 +49,7 @@ snapshot first.
 The only application-specific browser build input is `VITE_FASTAPI_RELEASE_UID`, which selects the
 Main Sequence Markets API release used by the SDK's delegated FastAPI transport. Both workflows name
 that API instead of pinning its UID:
-`{resource_release: {repository: MainSequenceMarkets, key: markets-api}}`. The platform resolves it
+`{resource_release: {repository: ms-markets-backend, key: markets-api}}`. The platform resolves it
 to the API's release UID in the site's own Environment at every build, so each branch gets its
 Environment's API, and it rebuilds the site when the API is re-created. The platform owns
 and injects the reserved `VITE_COMMAND_CENTER_ORIGIN`; do not commit or derive a Command Center
