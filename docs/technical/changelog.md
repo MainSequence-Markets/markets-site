@@ -11,6 +11,8 @@
 - Both workflows name the Markets API as `{resource_release: {repository: MainSequenceMarkets,
   key: markets-api}}` instead of pinning a release UID; the platform resolves it per Environment at
   every build. Keys and scopes are unchanged.
+- Both workflows declare `api_version: "3.0.0"`, the only version the platform accepts since
+  2026-10-18; it refused the `2.3.0` files, so the site did not deploy.
 
 - Added a development static-site release and environment-scoped workflow API `2.3.0` declarations
   for both `development` and Production (`main`), with separate current FastAPI release targets.
