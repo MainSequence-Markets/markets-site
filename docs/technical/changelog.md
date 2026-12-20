@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Both workflows name the Markets API's repository `ms-markets-backend`, where the API moved
+  (ms-markets ADR 0069); no `MainSequenceMarkets` repository exists on the platform any more, so
+  the next build could not resolve `markets-api`. The key and scopes are unchanged.
 - Updated the public Command Center SDK to `0.5.17`, refreshed managed guidance,
   and replaced the old vendored SDK archive with the pinned npm artifact.
 - Re-exported the OpenAPI contract from Main Sequence Markets `2.2.10`, the deployed release
